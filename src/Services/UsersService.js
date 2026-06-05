@@ -16,18 +16,17 @@ const fetchUsers = async () => {
           'X-Access-Key': API_KEY,
         }
       });
-      return response.data.record.users;  // assumes response.data has the shape { id, record, metadata }      
+      return response.data.record.users; 
     }
     catch (error) {
       console.error('Error fetching users:', error);
-      return []; // return an empty array on error
+      return []; 
     }
 };
   
 
 export async function postUser({ newUser }) {
   const users = await fetchUsers();
-  //const updated = [...existing, newUser];              
   users.push(newUser);
 
   try {
@@ -54,16 +53,14 @@ export const useUsers = () => {
     return useQuery({
       queryKey: ['users'],
       queryFn: fetchUsers,
-      staleTime: 5 * 60 * 1000,   // cache for 5 minutes
-      retry: 1,                    // retry once on failure
+      staleTime: 5 * 60 * 1000, 
+      retry: 1,                   
     });
   };
   
-  // Hook to encapsulate the mutation + cache updates
   export function useAddUser() {
     const queryClient = useQueryClient()
     
-    // **Optimistic update**: before the request fires
     return useMutation({
       mutationFn: postUser,
       onMutate: async ({ newUser }) => {
