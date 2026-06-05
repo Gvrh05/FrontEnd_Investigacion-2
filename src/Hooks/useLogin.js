@@ -1,14 +1,18 @@
+import { login } from '../Services/AuthService';
 
-export  function useLogin() {
+export function useLogin() {
 
+  const loginUser = async (email, password) => {
+    try {
+      const token = await login({ email, password });
+      if (token) {
+        return true;
+      }
+      return false;
+    } catch (error) {
+      return false;
+    }
+  };
 
-    const login = (email, password) => {
-        // Fake login check
-        if (email === "admin" && password === "1234") {        
-            return true;
-        }
-            return false;
-    };
-
-    return { login  };
+  return { login: loginUser };
 }
