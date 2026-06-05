@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { jwtDecode } from 'jwt-decode';
 
 export const client = axios.create({
   baseURL: 'https://localhost:5173',
@@ -14,4 +15,7 @@ export async function login({ email, password }) {
   })
 
   return data.token
+}
+export function decodeToken(token) {
+  return jwtDecode(token)
 }
