@@ -1,7 +1,7 @@
 
 
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
-import axios from 'axios';
+import { client as axiosClient } from './AuthService';
 
 const BIN = '6810541f8561e97a5009d060';
 const USERS_API_URL = 'https://api.jsonbin.io/v3/b/'+BIN; 
@@ -10,7 +10,7 @@ const API_KEY = '$2a$10$dRd.NH0wTopCfVkNJa9.gOhQ7Awg7AmXrZmN.lAPJF9QsYSalTKym';
 const fetchUsers = async () => {
     try
     {
-      const response = await axios.get(USERS_API_URL, 
+      const response = await axiosClient.get(USERS_API_URL, 
       {
         headers: {
           'X-Access-Key': API_KEY,
@@ -31,7 +31,7 @@ export async function postUser({ newUser }) {
   users.push(newUser);
 
   try {
-      const response = await axios.put(
+      const response = await axiosClient.put(
         USERS_API_URL,
           { users: users },
           {
